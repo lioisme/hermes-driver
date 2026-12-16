@@ -6,10 +6,10 @@
 //!
 //! **目录发现动态拉取**:`capabilities.list_models = true`,走 OpenAI 兼容
 //! `GET /v1/models` 现拉 —— **禁内置静态模型清单**(PRISM_V1 D10 /
-//! FOUNDRY FND-4:9Router 静态 11 枚清单不采纳;上游模型随时调整,驱动不
+//! FOUNDRY FND-4:同类网关 静态 11 枚清单不采纳;上游模型随时调整,驱动不
 //! 得伪造上游能力)。
 //!
-//! **能力无关(VERTEX_V1 D1/V9)**:仅声明 llm chat 腿;9Router 声明的
+//! **能力无关(VERTEX_V1 D1/V9)**:仅声明 llm chat 腿;同类网关 声明的
 //! tts/embedding 能力属另一协议,不纳入本期(登记于任务书附录 A 置信度)。
 //!
 //! **无状态宪法(CRAFT_V1 D3)**:零缓存、零共享可变态;HTTP 一律使用装配层
@@ -59,7 +59,7 @@ const MANIFEST: DriverManifest = DriverManifest {
     tags: &[DriverTag::Open, DriverTag::PublicWelfare],
     website: Some("https://build.nvidia.com"),
     account_kinds: &[AccountKind::Key],
-    // FOUNDRY_V1 D4:openai-completions 单腿(9Router thinkingFormat="openai" 由
+    // FOUNDRY_V1 D4:openai-completions 单腿(同类网关 thinkingFormat="openai" 由
     // 脚手架默认信封承载,零特判)
     protocols: &[Protocol::OpenAiCompletions],
     // Base URL 属接入点池(渠道级),无 vendor_config 字段
@@ -68,7 +68,7 @@ const MANIFEST: DriverManifest = DriverManifest {
     ignored_config_keys: &[],
     credential_schema: &[],
     built_in: Some(&BUILTIN),
-    // FORGE_V1 D1/D2/D4:无账号类型维度;内置 UA 既有优先级;专属图标(9Router 资产)
+    // FORGE_V1 D1/D2/D4:无账号类型维度;内置 UA 既有优先级;专属图标(同类网关 资产)
     default_account_kind: None,
     default_config: &[],
     // BOHRIUM_V1 D5(令⑤):公有 API-Key 驱动 —— 凭据级代理可用(契约 §B1-5 公有列)

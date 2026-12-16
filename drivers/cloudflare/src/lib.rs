@@ -8,11 +8,11 @@
 //! `vendor_config` 根后解析模板;遗留实例 `config.account_id` 读序兼容 = 凭证
 //! 值优先),不再是实例配置字段。
 //!
-//! **目录**:Workers AI 无动态 OpenAI `/models`(9Router 为 24 枚静态清单);
+//! **目录**:Workers AI 无动态 OpenAI `/models`(同类网关 为 24 枚静态清单);
 //! 按 PRISM_V1 D10 / FND-4 纪律 **禁内置静态清单** ⇒ `capabilities.list_models
 //! = false` 诚实声明 + 409 `catalog_unsupported` + 管理员手添上游模型。
 //!
-//! **范围**:本期仅 llm chat 腿(openai-completions);图片腿(9Router
+//! **范围**:本期仅 llm chat 腿(openai-completions);图片腿(同类网关
 //! `imageConfig.baseUrl` 走独立 Run API)与 embedding 属另一协议,不纳入本期
 //! (登记于任务书附录 A 置信度)。
 //!
@@ -132,7 +132,7 @@ impl Driver for CloudflareDriver {
 
     fn capabilities(&self) -> DriverCapabilities {
         DriverCapabilities {
-            // Workers AI 无 OpenAI 兼容 /models(9Router 为静态清单)—— 诚实声明
+            // Workers AI 无 OpenAI 兼容 /models(同类网关 为静态清单)—— 诚实声明
             // 不支持目录(禁静态清单,FND-4;409 catalog_unsupported + 手添模型)
             list_models: false,
             query_balance: false,

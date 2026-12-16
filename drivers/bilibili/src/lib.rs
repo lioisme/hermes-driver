@@ -2,7 +2,7 @@
 //! (THORIUM_V1 D11;第八十九次业主令⑬)。
 //!
 //! **上游事实**(外部取证 2026-10-24,`bilibili/Index-Translate@main`
-//! `inference/llm/call_api.py`,解析见 `docs/AUDIT_THORIUM_V1.md` §3.13):
+//! `inference/llm/call_api.py`,解析见 上游调用脚本的解析):
 //!   * 免费公共 **OpenAI 兼容** 端点 `https://index-translate.bilibili.com/v1`
 //!     (`POST /chat/completions`;SSE 与 JSON 双态);
 //!   * **无鉴权**(上游脚本 :292 明言 forwards without authentication)⇒

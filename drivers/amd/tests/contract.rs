@@ -18,7 +18,7 @@ fn vendor_is_registered_with_manifest() {
         "driver {} claims catalog capability without a source",
         driver.name()
     );
-    // NOBELIUM_V1 D2:官方文档/独立供体基座(旧 api.amd.com 无 A 记录)。
+    // NOBELIUM_V1 D2:官方文档/独立参考实现基座(旧 api.amd.com 无 A 记录)。
     assert_eq!(
         driver.default_base_url(),
         Some("https://developer.amd.com.cn/radeon/api/v1")

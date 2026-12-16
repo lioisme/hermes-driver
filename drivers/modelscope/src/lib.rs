@@ -5,9 +5,9 @@
 //!
 //! 凭据形态(业主令②点名):**纯 Access Token 直填**(`ms-` 前缀令牌,作为
 //! `Authorization: Bearer` 直发)—— 这是本批唯一「可以仅仅实现 Token 提交方式」
-//! 的驱动;无 OAuth/无回调/无刷新机械(供体 omniroute
+//! 的驱动;无 OAuth/无回调/无刷新机械(参考实现 omniroute
 //! `registry/modelscope/index.ts`:`authType: "apikey"`, `authHeader: "bearer"`,
-//! `passthroughModels: true`;来源 = 9router PR #1764 + 官方 API-Inference 文档,
+//! `passthroughModels: true`;来源 = 同类网关 PR #1764 + 官方 API-Inference 文档,
 //! 只读对照零复制)。凭据底层材料 = Token;授权方式 = Token 直填(两轴正交律见
 //! `docs/TERMS.md`「授权方式 × 凭证材料」条目)。
 
@@ -46,7 +46,7 @@ pub const MANIFEST: DriverManifest = DriverManifest {
     error_signals: None,
 };
 
-/// 模型目录活拉(供体 `modelsUrl` = `/v1/models` passthrough;OpenAI data 形)。
+/// 模型目录活拉(参考实现 `modelsUrl` = `/v1/models` passthrough;OpenAI data 形)。
 pub static CATALOG: CatalogSpec = CatalogSpec::new("/models", CatalogParser::OpenAiData, None);
 
 static BUILTIN_ENDPOINTS: [BuiltinEndpointSpec; 1] = [BuiltinEndpointSpec {

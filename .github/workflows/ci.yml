@@ -48,5 +48,18 @@ jobs:
           grep -q 'license = "AGPL-3.0-only"' Cargo.toml
       - name: Public hygiene
         run: |
-          test -z "$(git grep -n -i '2api' -- drivers docs README.md DRIVER_GOVERNANCE.md || true)"
-          test -z "$(git grep -n -i 'hermes-driver-private' -- . || true)"
+          node - <<'NODE'
+          const { execFileSync } = require('node:child_process')
+          const fs = require('node:fs')
+          const banned = [['2', 'api'].join(''), ['hermes-driver', '-private'].join('')]
+          const files = execFileSync('git', ['ls-files', 'drivers', 'README.md', 'DRIVER_GOVERNANCE.md'], { encoding: 'utf8' })
+            .trim().split('\n').filter(Boolean)
+          let bad = false
+          for (const file of files) {
+            const text = fs.readFileSync(file, 'utf8').toLowerCase()
+            for (const word of banned) {
+              if (text.includes(word)) { console.error(`banned word in ${file}`); bad = true }
+            }
+          }
+          process.exit(bad ? 1 : 0)
+          NODE

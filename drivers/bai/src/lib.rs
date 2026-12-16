@@ -1,9 +1,9 @@
 //! hermes-router-vendor-bai — B.AI 厂商驱动(CRAFT_V1 D5,用户要求⑤)。
 //!
 //! **内置三接入点(CRAFT_V1 D1/D5;用户要求⑤)**:manifest 声明三条内置
-//! Base URL。NOBELIUM_V1 D2 改判:仅 `api.b.ai` 有供体(9router `bai.js`),
-//! `bairouter.io` / `baigateway.io` 无官方文档与供体、实测同 CNAME 指向同一
-//! AWS 后端(one-api 403)⇒ 两枚无证端点默认停用,补证后再启用;底座种入
+//! Base URL。NOBELIUM_V1 D2 改判:仅 `api.b.ai` 有参考实现(同类网关 `bai.js`),
+//! `bairouter.io` / `baigateway.io` 无官方文档与参考实现、实测同 CNAME 指向同一
+//! AWS 后端(同类网关 403)⇒ 两枚无证端点默认停用,补证后再启用;底座种入
 //! channel_endpoints 后管理端仅可逐条启停,且强制至少一条启用
 //! (409 `builtin_endpoint_last_active`)。
 //!
@@ -22,9 +22,9 @@ use hermes_core_drivers::{
 };
 use hermes_core_protocol_openai_completions::OpenAIDriver;
 
-/// 三条内置 Base URL:仅 `api.b.ai` 有供体(9router `bai.js`);
-/// `bairouter`/`baigateway` 无官方文档与供体、2026-10-29 实测同 CNAME 指向同一
-/// AWS 后端且返回 one-api 403 ⇒ 按 NOBELIUM D2 默认停用,补证后再启用。
+/// 三条内置 Base URL:仅 `api.b.ai` 有参考实现(同类网关 `bai.js`);
+/// `bairouter`/`baigateway` 无官方文档与参考实现、2026-10-29 实测同 CNAME 指向同一
+/// AWS 后端且返回 同类网关 403 ⇒ 按 NOBELIUM D2 默认停用,补证后再启用。
 const BAI_BASE: &str = "https://api.b.ai/v1";
 const BAI_ROUTER_BASE: &str = "https://api.bairouter.io/v1";
 const BAI_GATEWAY_BASE: &str = "https://api.baigateway.io/v1";
@@ -202,23 +202,23 @@ mod tests {
 
     #[test]
     fn manifest_declares_three_builtin_endpoints_with_default_states() {
-        // NOBELIUM_V1 D2:仅 api.b.ai 有供体 ⇒ 默认启用;两枚无证端点默认停用。
+        // NOBELIUM_V1 D2:仅 api.b.ai 有参考实现 ⇒ 默认启用;两枚无证端点默认停用。
         let builtin = MANIFEST.built_in.expect("bai must be built-in");
         assert_eq!(builtin.endpoints.len(), 3);
         assert_eq!(builtin.endpoints[0].url, BAI_BASE);
         assert!(
             builtin.endpoints[0].enabled_by_default,
-            "api.b.ai 默认启用(唯一有供体)"
+            "api.b.ai 默认启用(唯一有参考实现)"
         );
         assert_eq!(builtin.endpoints[1].url, BAI_ROUTER_BASE);
         assert!(
             !builtin.endpoints[1].enabled_by_default,
-            "bairouter 无供体/同后端 ⇒ 默认停用"
+            "bairouter 无参考实现/同后端 ⇒ 默认停用"
         );
         assert_eq!(builtin.endpoints[2].url, BAI_GATEWAY_BASE);
         assert!(
             !builtin.endpoints[2].enabled_by_default,
-            "baigateway 无供体/同后端 ⇒ 默认停用"
+            "baigateway 无参考实现/同后端 ⇒ 默认停用"
         );
         for ep in builtin.endpoints {
             assert!(ep.protocols.contains(&Protocol::OpenAiCompletions));

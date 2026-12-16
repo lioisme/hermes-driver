@@ -5,7 +5,7 @@
 //! 放行(`/v1/models` 200 + `/v1/responses` 200)⇒ `UserAgentPolicy::Locked { value:
 //! AGENTROUTER_UA }`(TG03 三档闭集;渠道/透传改写一律无效 = 装配期 `prepare_credential`
 //! 恒覆写,opencode/gemini 双先例)。目录腿(`/v1/models`)同受闸 ⇒ `catalog_user_agent`
-//! 同锁值(opencode 先例)。证据 = `docs/rust-audit/FINGERPRINT_BASELINE_V1.md`
+//! 同锁值(opencode 先例)。证据 = 上游放行实测(客户端指纹对照)
 //! agentrouter 行(业主指认 + 实测差异矩阵)。
 //!
 //! **协议收窄 openai-responses 单腿**:实测本账号模型(3 枚)对
@@ -24,11 +24,11 @@ use hermes_core_drivers::{
 
 /// LIVERMORIUM D1 实测锁值(2026-11-07 线路二:`Cline/3.8.5` ⇒ `/v1/models` 200、
 /// `/v1/responses` 200;`CLINE/…`/无版本串/通用 UA ⇒ 401)。改值须同批回填指纹台账
-/// `docs/rust-audit/FINGERPRINT_BASELINE_V1.md`(对照日期 + 分歧状态)。
+/// 上游放行实测(对照日期 + 分歧状态)。
 pub const AGENTROUTER_UA: &str = "Cline/3.8.5";
 
 pub const MANIFEST: DriverManifest = DriverManifest {
-    // UNHEXBIUM W9(令⑨):UA 恒锁(上游按 `Cline/<版本>` 放行)⇒ 语义属 agent2api
+    // UNHEXBIUM W9(令⑨):UA 恒锁(上游按 `Cline/<版本>` 放行)⇒ 语义属客户端指纹型
     // (锁定客户端身份,不支持切换),不再作 openapi 例外登记。
     driver_type: hermes_core_drivers::DriverType::AgentReverse,
     error_signals: None,
