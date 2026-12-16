@@ -1,0 +1,12 @@
+# Hermes Driver 边界规则（WO-156 D5）
+# 逻辑 = tools/boundary/edge_guard.rs（各驱动 build.rs include）。
+# 规则本文件仅为人类可读声明；机判以 guard 的三条不变量为准：
+#
+# 1. RD 成员包名一律 hermes-driver-*；
+# 2. RD 的任何 Cargo.toml 禁出现 hermes-router（含 path 依赖/注释）；
+# 3. RD 对 hermes-core-* 的依赖必须逐条登记在根 [workspace.dependencies]，
+#    且 path 只允许 ../hermes-core/（禁逃逸到相邻 Hermes Router 检出）。
+
+allow_package_prefix = "hermes-core-"
+forbid_tokens = ["hermes-router"]
+allowed_rc_path_prefix = "../hermes-core/"

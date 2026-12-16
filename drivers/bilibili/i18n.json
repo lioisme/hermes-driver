@@ -1,0 +1,17 @@
+{
+  "zh": {
+    "description": "哔哩哔哩 Index-Translate 免费公共翻译模型(35B/9B/2B;无鉴权直连)"
+  },
+  "en": {
+    "description": "Bilibili Index-Translate free public translation models (35B/9B/2B; no auth required)"
+  },
+  "ja": {
+    "description": "ビリビリ Index-Translate の無料公開翻訳モデル(35B/9B/2B、認証不要)"
+  },
+  "ko": {
+    "description": "빌리빌리 Index-Translate 무료 공개 번역 모델(35B/9B/2B, 인증 불필요)"
+  },
+  "pt": {
+    "description": "Modelos de tradução públicos gratuitos Bilibili Index-Translate (35B/9B/2B; sem autenticação)"
+  }
+}

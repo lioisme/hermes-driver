@@ -1,0 +1,17 @@
+{
+  "zh": {
+    "description": "B.AI 网关聚合;三内置接入点(默认启用 bairouter/baigateway)"
+  },
+  "en": {
+    "description": "B.AI gateway aggregation; three built-in endpoints (bairouter/baigateway enabled by default)"
+  },
+  "ja": {
+    "description": "B.AI ゲートウェイ集約;3 組の組み込みエンドポイント(既定で bairouter/baigateway を有効化)"
+  },
+  "ko": {
+    "description": "B.AI 게이트웨이 집계; 내장 엔드포인트 3개(기본으로 bairouter/baigateway 활성화)"
+  },
+  "pt": {
+    "description": "Agregação da gateway B.AI; três pontos de acesso integrados (bairouter/baigateway ativos por predefinição)"
+  }
+}

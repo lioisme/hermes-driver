@@ -1,0 +1,52 @@
+name: Hermes Driver CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drivers:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hermes-driver
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: hermes-driver
+      - name: Checkout paired Hermes Core
+        uses: ./.github/actions/checkout-hermes-core
+        with:
+          token: ${{ github.token }}
+      - uses: dtolnay/rust-toolchain@1.96.0
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: hermes-driver
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -j 2 -- -D warnings
+      - name: Tests and embedded golden contracts
+        env:
+          RUST_TEST_THREADS: '2'
+        run: cargo test --workspace -j 2 --no-fail-fast
+      - name: Boundary (no host dependency)
+        run: |
+          node tools/boundary/check.mjs .
+          node --test tools/boundary/check.test.mjs
+      - name: License
+        run: |
+          test -f LICENSE
+          grep -q 'AGPL-3.0-only' LICENSE
+          grep -q 'license = "AGPL-3.0-only"' Cargo.toml
+      - name: Public hygiene
+        run: |
+          test -z "$(git grep -n -i '2api' -- drivers docs README.md DRIVER_GOVERNANCE.md || true)"
+          test -z "$(git grep -n -i 'hermes-driver-private' -- . || true)"

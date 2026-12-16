@@ -1,0 +1,17 @@
+{
+  "zh": {
+    "description": "小米 MiMo 开放平台;OpenAI 兼容 + Anthropic 兼容双原生端点"
+  },
+  "en": {
+    "description": "Xiaomi MiMo open platform; dual native endpoints for OpenAI and Anthropic compatibility"
+  },
+  "ja": {
+    "description": "Xiaomi MiMo オープンプラットフォーム;OpenAI 互換 + Anthropic 互換のデュアルネイティブエンドポイント"
+  },
+  "ko": {
+    "description": "샤오미 MiMo 오픈 플랫폼; OpenAI 및 Anthropic 호환 듀얼 네이티브 엔드포인트"
+  },
+  "pt": {
+    "description": "Plataforma aberta Xiaomi MiMo; dois pontos de entrada nativos, compatíveis com OpenAI e Anthropic"
+  }
+}

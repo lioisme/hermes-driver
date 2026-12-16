@@ -1,0 +1,22 @@
+{
+  "zh": {
+    "display_name": "MOSS",
+    "description": "MOSS API（mosi.cn）：OpenAI Chat/Responses 双协议，多模态（视觉/语音）与思考"
+  },
+  "en": {
+    "display_name": "MOSS",
+    "description": "MOSS API (mosi.cn): OpenAI Chat/Responses dual-protocol, multimodal (vision/speech) and reasoning"
+  },
+  "ja": {
+    "display_name": "MOSS",
+    "description": "MOSS API（mosi.cn）：OpenAI Chat/Responses デュアルプロトコル、マルチモーダル（視覚/音声）と思考"
+  },
+  "ko": {
+    "display_name": "MOSS",
+    "description": "MOSS API(mosi.cn): OpenAI Chat/Responses 이중 프로토콜, 멀티모달(비전/음성) 및 추론"
+  },
+  "pt": {
+    "display_name": "MOSS",
+    "description": "MOSS API (mosi.cn): protocolo duplo OpenAI Chat/Responses, multimodal (visão/voz) e raciocínio"
+  }
+}

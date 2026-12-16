@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = ["drivers/agentrouter", "drivers/agnes", "drivers/amd", "drivers/bai", "drivers/bilibili", "drivers/cloudflare", "drivers/flovia", "drivers/minimaxi", "drivers/modelscope", "drivers/moonshot", "drivers/moss", "drivers/nvidia", "drivers/ollama", "drivers/opencode", "drivers/openrouter", "drivers/sensenova", "drivers/xiaomi", "drivers/zai", "drivers/bundle"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+repository = "https://github.com/lioisme/hermes-driver"
+authors = ["lioisme"]
+
+[workspace.dependencies]
+hermes-core-drivers = { version = "0.1.0", path = "../hermes-core/rust/drivers/core" }
+hermes-core-protocol-openai-completions = { version = "0.1.0", path = "../hermes-core/rust/drivers/protocols/openai-completions" }
+hermes-core-protocol-anthropic-messages = { version = "0.1.0", path = "../hermes-core/rust/drivers/protocols/anthropic-messages" }
+hermes-core-protocol-gemini = { version = "0.1.0", path = "../hermes-core/rust/drivers/protocols/gemini" }
+hermes-core-protocol-openai-responses = { version = "0.1.0", path = "../hermes-core/rust/drivers/protocols/openai-responses" }
+hermes-core-driver-support = { version = "0.1.0", path = "../hermes-core/rust/drivers/support" }
+hermes-core-primitives = { version = "0.1.0", path = "../hermes-core/rust/foundation/primitives" }
+hermes-driver-agentrouter = { version = "0.1.0", path = "drivers/agentrouter" }
+hermes-driver-agnes = { version = "0.1.0", path = "drivers/agnes" }
+hermes-driver-amd = { version = "0.1.0", path = "drivers/amd" }
+hermes-driver-bai = { version = "0.1.0", path = "drivers/bai" }
+hermes-driver-bilibili = { version = "0.1.0", path = "drivers/bilibili" }
+hermes-driver-cloudflare = { version = "0.1.0", path = "drivers/cloudflare" }
+hermes-driver-flovia = { version = "0.1.0", path = "drivers/flovia" }
+hermes-driver-minimaxi = { version = "0.1.0", path = "drivers/minimaxi" }
+hermes-driver-modelscope = { version = "0.1.0", path = "drivers/modelscope" }
+hermes-driver-moonshot = { version = "0.1.0", path = "drivers/moonshot" }
+hermes-driver-moss = { version = "0.1.0", path = "drivers/moss" }
+hermes-driver-nvidia = { version = "0.1.0", path = "drivers/nvidia" }
+hermes-driver-ollama = { version = "0.1.0", path = "drivers/ollama" }
+hermes-driver-opencode = { version = "0.1.0", path = "drivers/opencode" }
+hermes-driver-openrouter = { version = "0.1.0", path = "drivers/openrouter" }
+hermes-driver-sensenova = { version = "0.1.0", path = "drivers/sensenova" }
+hermes-driver-xiaomi = { version = "0.1.0", path = "drivers/xiaomi" }
+hermes-driver-zai = { version = "0.1.0", path = "drivers/zai" }
+hermes-driver-bundle = { version = "0.1.0", path = "drivers/bundle" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+async-trait = "0.1"
+serde_json = { version = "1", features = ["preserve_order"] }
+inventory = "=0.3.25"
+async-stream = "0.3"
+futures = "0.3"
+bytes = "1"
+uuid = { version = "1", features = ["v4"] }
+tokio = { version = "1", features = ["rt", "macros", "time", "net", "sync"] }
+base64 = "0.22"
+tracing = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }

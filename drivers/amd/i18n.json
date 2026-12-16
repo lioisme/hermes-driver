@@ -1,0 +1,22 @@
+{
+  "zh": {
+    "display_name": "AMD",
+    "description": "AMD 云端推理接入（OpenAI 兼容）"
+  },
+  "en": {
+    "display_name": "AMD",
+    "description": "AMD 云端推理接入（OpenAI 兼容）"
+  },
+  "ja": {
+    "display_name": "AMD",
+    "description": "AMD 云端推理接入（OpenAI 兼容）"
+  },
+  "ko": {
+    "display_name": "AMD",
+    "description": "AMD 云端推理接入（OpenAI 兼容）"
+  },
+  "pt": {
+    "display_name": "AMD",
+    "description": "AMD 云端推理接入（OpenAI 兼容）"
+  }
+}

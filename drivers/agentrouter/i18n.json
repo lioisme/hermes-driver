@@ -1,0 +1,22 @@
+{
+  "zh": {
+    "display_name": "AgentRouter",
+    "description": "AgentRouter 编程接入网关（NewAPI 栈，OpenAI Responses，API Key；双线：海外线 + 中国大陆线）"
+  },
+  "en": {
+    "display_name": "AgentRouter",
+    "description": "AgentRouter coding gateway (NewAPI stack, OpenAI Responses, API Key; dual lines: global + mainland China)"
+  },
+  "ja": {
+    "display_name": "AgentRouter",
+    "description": "AgentRouter コーディング接続ゲートウェイ（NewAPI スタック、OpenAI Responses、API キー；海外線 + 中国本土線の二系統）"
+  },
+  "ko": {
+    "display_name": "AgentRouter",
+    "description": "AgentRouter 코딩 게이트웨이 (NewAPI 스택, OpenAI Responses, API 키; 해외선 + 중국 대륙선)"
+  },
+  "pt": {
+    "display_name": "AgentRouter",
+    "description": "Gateway de coding AgentRouter (stack NewAPI, OpenAI Responses, API Key; duas linhas: global + China continental)"
+  }
+}

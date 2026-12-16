@@ -1,0 +1,17 @@
+{
+  "zh": {
+    "description": "NVIDIA NIM 托管推理云;内置接入点 + apikey 直传,目录动态拉取 /v1/models"
+  },
+  "en": {
+    "description": "NVIDIA NIM hosted inference cloud; built-in endpoint + apikey passthrough, catalog pulled live from /v1/models"
+  },
+  "ja": {
+    "description": "NVIDIA NIM マネージド推論クラウド;組み込みエンドポイント + apikey 直伝、カタログは /v1/models から動的取得"
+  },
+  "ko": {
+    "description": "NVIDIA NIM 관리 추론 클라우드; 내장 엔드포인트 + apikey 직접 전달, 디렉터리는 /v1/models 동적 조회"
+  },
+  "pt": {
+    "description": "Nuvem de inferência alojada NVIDIA NIM; ponto de acesso integrado + transmissão direta de apikey, catálogo obtido em /v1/models"
+  }
+}

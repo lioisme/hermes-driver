@@ -1,0 +1,26 @@
+[package]
+name = "hermes-driver-bilibili"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+async-stream.workspace = true
+futures.workspace = true
+bytes.workspace = true
+hermes-core-primitives.workspace = true
+hermes-core-drivers.workspace = true
+hermes-core-protocol-openai-completions.workspace = true
+async-trait.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+inventory.workspace = true
+
+[dev-dependencies]
+# LAWRENCIUM_V1 D4(令⑦ / 审计 LM-25):bilibili 补齐契约测试(tests/ 在位,
+# 24/24 全覆盖)—— 与 deepseek 契约件同模板(注册/清单/i18n 五语)。
+serde_json.workspace = true
+reqwest.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }

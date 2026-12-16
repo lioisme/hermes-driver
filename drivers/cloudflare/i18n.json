@@ -1,0 +1,52 @@
+{
+  "zh": {
+    "description": "Cloudflare Workers AI;account_id 模板接入点 + apikey 直传,无动态目录(手添模型)",
+    "form": {
+      "account_id": {
+        "label": "Account ID",
+        "help": "Cloudflare 账户 ID,接入点 URL 模板以此占位;控制台 Workers AI 页可见",
+        "placeholder": "例如 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"
+      }
+    }
+  },
+  "en": {
+    "description": "Cloudflare Workers AI; account_id template endpoint + apikey passthrough, no dynamic catalog (add models by hand)",
+    "form": {
+      "account_id": {
+        "label": "Account ID",
+        "help": "Cloudflare account ID, used as the endpoint URL template placeholder; visible on the Workers AI page in the console",
+        "placeholder": "e.g. 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"
+      }
+    }
+  },
+  "ja": {
+    "description": "Cloudflare Workers AI;account_id テンプレートエンドポイント + apikey 直伝、動的カタログなし(モデルは手動追加)",
+    "form": {
+      "account_id": {
+        "label": "アカウント ID",
+        "help": "Cloudflare のアカウント ID。エンドポイント URL テンプレートのプレースホルダに使用し、コンソールの Workers AI ページで確認できます",
+        "placeholder": "例: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"
+      }
+    }
+  },
+  "ko": {
+    "description": "Cloudflare Workers AI; account_id 템플릿 엔드포인트 + apikey 직접 전달, 동적 디렉터리 없음(모델 수동 추가)",
+    "form": {
+      "account_id": {
+        "label": "Account ID",
+        "help": "Cloudflare 계정 ID; 엔드포인트 URL 템플릿이 이 값을 자리표시로 사용하며 콘솔 Workers AI 페이지에서 확인 가능",
+        "placeholder": "예: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"
+      }
+    }
+  },
+  "pt": {
+    "description": "Cloudflare Workers AI; ponto de acesso com modelo de URL account_id + transmissão direta de apikey, sem catálogo dinâmico (adicione os modelos manualmente)",
+    "form": {
+      "account_id": {
+        "label": "Account ID",
+        "help": "ID da conta Cloudflare, usado como espaço reservado no modelo de URL do ponto de acesso; visível na página Workers AI da consola",
+        "placeholder": "por exemplo 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "zh": {
+    "display_name": "魔搭 ModelScope",
+    "description": "魔搭社区模型推理接入（OpenAI 兼容，Access Token 直填）"
+  },
+  "en": {
+    "display_name": "ModelScope",
+    "description": "ModelScope community inference (OpenAI compatible, paste Access Token)"
+  },
+  "ja": {
+    "display_name": "ModelScope（魔搭）",
+    "description": "ModelScope コミュニティ推論（OpenAI 互換、Access Token 直接入力）"
+  },
+  "ko": {
+    "display_name": "ModelScope (마타)",
+    "description": "ModelScope 커뮤니티 추론 (OpenAI 호환, Access Token 직접 입력)"
+  },
+  "pt": {
+    "display_name": "ModelScope",
+    "description": "Inferência da comunidade ModelScope (compatível com OpenAI, Access Token colado)"
+  }
+}

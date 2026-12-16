@@ -1,0 +1,29 @@
+[package]
+name = "hermes-driver-bundle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+# Single wiring point for the public vendor drivers.
+# Add or remove a driver here and in src/lib.rs; the host rebuilds against it.
+[dependencies]
+hermes-driver-agentrouter.workspace = true
+hermes-driver-agnes.workspace = true
+hermes-driver-amd.workspace = true
+hermes-driver-bai.workspace = true
+hermes-driver-bilibili.workspace = true
+hermes-driver-cloudflare.workspace = true
+hermes-driver-flovia.workspace = true
+hermes-driver-minimaxi.workspace = true
+hermes-driver-modelscope.workspace = true
+hermes-driver-moonshot.workspace = true
+hermes-driver-moss.workspace = true
+hermes-driver-nvidia.workspace = true
+hermes-driver-ollama.workspace = true
+hermes-driver-opencode.workspace = true
+hermes-driver-openrouter.workspace = true
+hermes-driver-sensenova.workspace = true
+hermes-driver-xiaomi.workspace = true
+hermes-driver-zai.workspace = true
