@@ -44,7 +44,8 @@ jobs:
       - name: License
         run: |
           test -f LICENSE
-          grep -q 'AGPL-3.0-only' LICENSE
+          grep -q 'GNU AFFERO GENERAL PUBLIC LICENSE' LICENSE
+          grep -q 'Version 3' LICENSE
           grep -q 'license = "AGPL-3.0-only"' Cargo.toml
       - name: Public hygiene
         run: |
