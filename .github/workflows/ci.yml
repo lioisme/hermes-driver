@@ -20,7 +20,7 @@ jobs:
         with:
           path: hermes-driver
       - name: Checkout paired Hermes Core
-        uses: ./.github/actions/checkout-hermes-core
+        uses: ./hermes-driver/.github/actions/checkout-hermes-core
         with:
           token: ${{ github.token }}
       - uses: dtolnay/rust-toolchain@1.96.0
