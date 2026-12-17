@@ -15,7 +15,6 @@ hermes-driver-amd.workspace = true
 hermes-driver-bai.workspace = true
 hermes-driver-bilibili.workspace = true
 hermes-driver-cloudflare.workspace = true
-hermes-driver-flovia.workspace = true
 hermes-driver-minimaxi.workspace = true
 hermes-driver-modelscope.workspace = true
 hermes-driver-moonshot.workspace = true

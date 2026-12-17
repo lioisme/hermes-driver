@@ -9,7 +9,7 @@ through a single bundle crate so the host stays free of vendor branches.
 | Owner | Drivers |
 |---|---|
 | `hermes-router` | `openai`, `anthropic`, `gemini`, `deepseek`, and the generic `custom` endpoint |
-| `hermes-driver` (this repo) | `agentrouter`, `agnes`, `amd`, `bai`, `bilibili` (Index-Translate), `cloudflare` (Workers AI), `flovia`, `minimaxi`, `modelscope`, `moonshot`, `moss`, `nvidia` (NIM), `ollama`, `opencode`, `openrouter`, `sensenova`, `xiaomi`, `zai` |
+| `hermes-driver` (this repo) | `agentrouter`, `agnes`, `amd`, `bai`, `bilibili` (Index-Translate), `cloudflare` (Workers AI), `minimaxi`, `modelscope`, `moonshot`, `moss`, `nvidia` (NIM), `ollama`, `opencode`, `openrouter`, `sensenova`, `xiaomi`, `zai` |
 
 The `driver` crate name is `hermes-driver-<name>`; every crate registers its
 manifest through `inventory`. `drivers/bundle` is the only wiring point: the

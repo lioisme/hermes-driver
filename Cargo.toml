@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["drivers/agentrouter", "drivers/agnes", "drivers/amd", "drivers/bai", "drivers/bilibili", "drivers/cloudflare", "drivers/flovia", "drivers/minimaxi", "drivers/modelscope", "drivers/moonshot", "drivers/moss", "drivers/nvidia", "drivers/ollama", "drivers/opencode", "drivers/openrouter", "drivers/sensenova", "drivers/xiaomi", "drivers/zai", "drivers/bundle"]
+members = ["drivers/agentrouter", "drivers/agnes", "drivers/amd", "drivers/bai", "drivers/bilibili", "drivers/cloudflare", "drivers/minimaxi", "drivers/modelscope", "drivers/moonshot", "drivers/moss", "drivers/nvidia", "drivers/ollama", "drivers/opencode", "drivers/openrouter", "drivers/sensenova", "drivers/xiaomi", "drivers/zai", "drivers/bundle"]
 
 [workspace.package]
 version = "0.1.0"
@@ -23,7 +23,6 @@ hermes-driver-amd = { version = "0.1.0", path = "drivers/amd" }
 hermes-driver-bai = { version = "0.1.0", path = "drivers/bai" }
 hermes-driver-bilibili = { version = "0.1.0", path = "drivers/bilibili" }
 hermes-driver-cloudflare = { version = "0.1.0", path = "drivers/cloudflare" }
-hermes-driver-flovia = { version = "0.1.0", path = "drivers/flovia" }
 hermes-driver-minimaxi = { version = "0.1.0", path = "drivers/minimaxi" }
 hermes-driver-modelscope = { version = "0.1.0", path = "drivers/modelscope" }
 hermes-driver-moonshot = { version = "0.1.0", path = "drivers/moonshot" }

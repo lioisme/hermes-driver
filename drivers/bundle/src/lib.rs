@@ -11,7 +11,6 @@ extern crate hermes_driver_amd;
 extern crate hermes_driver_bai;
 extern crate hermes_driver_bilibili;
 extern crate hermes_driver_cloudflare;
-extern crate hermes_driver_flovia;
 extern crate hermes_driver_minimaxi;
 extern crate hermes_driver_modelscope;
 extern crate hermes_driver_moonshot;
