@@ -708,7 +708,6 @@ name = "hermes-core-protocol-gemini"
 version = "0.1.0"
 dependencies = [
  "hermes-core-drivers",
- "hermes-core-primitives",
  "serde_json",
 ]
 
