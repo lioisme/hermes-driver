@@ -68,3 +68,74 @@ test('fails when a driver builds its own TLS client bypass', () => {
   assert.notEqual(r.code, 0, r.text)
   assert.match(r.text, /builds its own TLS\/client/)
 })
+
+const declared = `static TRANSPORT: TransportProfile = TransportProfile {
+  http1_only: false,
+  tls_verify_supported: false,
+  custom_egress: true,
+};`
+
+test('fails when custom transport symbols appear without custom_egress', () => {
+  for (const token of [
+    'let b = SslConnector::builder(SslMethod::tls());',
+    'let s = tokio_boring::connect(conn, host, tcp);',
+    'let l = TcpListener::bind("127.0.0.1:0");',
+  ]) {
+    const r = fixture(rootOk, good, { 'drivers/x/src/lib.rs': token })
+    assert.notEqual(r.code, 0, r.text)
+    assert.match(r.text, /without TransportProfile\.custom_egress/)
+  }
+})
+
+test('allows custom transport when custom_egress is declared', () => {
+  const r = fixture(rootOk, good, {
+    'drivers/x/src/lib.rs': `${declared}\nfn proxy() { let b = SslConnector::builder(SslMethod::tls()); }`,
+  })
+  assert.equal(r.code, 0, r.text)
+})
+
+test('still rejects a self-built reqwest client when custom_egress is declared', () => {
+  const r = fixture(rootOk, good, {
+    'drivers/x/src/lib.rs': `${declared}\nlet c = reqwest::Client::builder();`,
+  })
+  assert.notEqual(r.code, 0, r.text)
+  assert.match(r.text, /builds its own TLS\/client/)
+})
+
+test('rejects a global OnceCell listener unless the marker is present', () => {
+  const source = `${declared}
+static PORT: OnceCell<u16> = OnceCell::const_new();
+fn serve() { let l = TcpListener::bind("127.0.0.1:0"); }`
+  const bad = fixture(rootOk, good, { 'drivers/x/src/lib.rs': source })
+  assert.notEqual(bad.code, 0, bad.text)
+  assert.match(bad.text, /global OnceCell/)
+  const ok = fixture(rootOk, good, { 'drivers/x/src/lib.rs': `// boundary:allow-global-oncecell\n${source}` })
+  assert.equal(ok.code, 0, ok.text)
+})
+
+test('ignores test harness listeners', () => {
+  const inTestDir = fixture(rootOk, good, {
+    'drivers/x/tests/mock_upstream.rs': 'let l = TcpListener::bind("127.0.0.1:0");',
+  })
+  assert.equal(inTestDir.code, 0, inTestDir.text)
+  const inline = fixture(rootOk, good, {
+    'drivers/x/src/lib.rs': `fn prod() {}
+#[cfg(test)]
+mod tests {
+  fn mock() { let l = TcpListener::bind("127.0.0.1:0"); }
+}`,
+  })
+  assert.equal(inline.code, 0, inline.text)
+})
+
+test('keeps scanning production code that follows a test module', () => {
+  const r = fixture(rootOk, good, {
+    'drivers/x/src/lib.rs': `#[cfg(test)]
+mod tests {
+  fn mock() { let l = TcpListener::bind("127.0.0.1:0"); }
+}
+fn prod() { let b = SslConnector::builder(SslMethod::tls()); }`,
+  })
+  assert.notEqual(r.code, 0, r.text)
+  assert.match(r.text, /without TransportProfile\.custom_egress/)
+})

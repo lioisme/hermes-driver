@@ -24,7 +24,12 @@ by every driver's `build.rs` and `tools/boundary/check.mjs` checks that:
 - member package names start with `hermes-driver-`;
 - no `Cargo.toml` mentions `hermes-router`;
 - every `hermes-core-*` dependency is declared in the root manifest and its path
-  stays inside `../hermes-core/`.
+  stays inside `../hermes-core/`;
+- driver source does not build its own TLS/client or transport symbols unless
+  the manifest declares `TransportProfile.custom_egress = true`, and a declared
+  custom transport still may not combine an unmarked `static … OnceCell` with a
+  listener (mark deliberate single-write port caches with
+  `boundary:allow-global-oncecell`).
 
 The host depends on `hermes-driver-bundle` only. The bundle's `extern crate`
 lines force the inventory registrations into the binary; the host never carries

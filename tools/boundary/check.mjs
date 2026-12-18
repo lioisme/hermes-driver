@@ -7,6 +7,13 @@
  *   2. 任何成员的依赖名不出现 `hermes-router`；
  *   3. 任何依赖的 path 不逃逸到 `hermes-router/`；
  *   4. 依赖 `hermes-core-*` 必须逐条登记在根 `[workspace.dependencies]`。
+ *   5. 驱动生产源码禁自建 TLS/client（`Client::builder` / `danger_accept_invalid_certs`），
+ *      除非 manifest 的 `TransportProfile.custom_egress: true` 显式声明；
+ *      自建传输符号（`SslConnector::builder` / `tokio_boring` / `TcpListener::bind`）
+ *      只在声明后放行。
+ *   6. 已声明的自建传输仍禁全局可变单例：`static … OnceCell` 与
+ *      `TcpListener::bind` 同文件出现 = 报错（确属单写只读的本地监听端口可加
+ *      `boundary:allow-global-oncecell` 注释显式豁免）。
  *
  * 用法：node tools/boundary/check.mjs [root] [--metadata <json>]
  * 测试：node --test tools/boundary/check.test.mjs
@@ -56,23 +63,85 @@ for (const pkg of packages) {
   }
 }
 
-// WO-156 D8:证书校验关闭只许宿主装配层做(client 四档注入);
-// 驱动源码禁自建 TLS 旁路/自建 client builder(声明 = 实现,C10 不破)。
-const banned = ['danger_accept_invalid_certs', 'Client::builder']
-function scanSources(dir) {
-  if (!existsSync(dir)) return
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const child = path.join(dir, entry.name)
-    if (entry.isDirectory()) scanSources(child)
-    else if (entry.name.endsWith('.rs')) {
-      const text = readFileSync(child, 'utf8')
-      for (const token of banned) {
-        if (text.includes(token)) failures.push(`driver source builds its own TLS/client: ${child} (${token})`)
+// WO-156 D8 + T3:证书校验关闭只许宿主装配层做(client 四档注入);
+// 自建传输必须先在 manifest 里声明 `custom_egress: true`(声明 = 实现,C10 不破)。
+const bannedAlways = ['danger_accept_invalid_certs', 'Client::builder']
+const bannedCustom = ['SslConnector::builder', 'tokio_boring', 'TcpListener::bind']
+const GLOBAL_MARKER = 'boundary:allow-global-oncecell'
+const stripComments = text => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\n)\s*\/\/[^\n]*/g, '$1')
+const matchingBrace = (text, open) => {
+  let depth = 0
+  let quote = ''
+  let escaped = false
+  for (let i = open; i < text.length; i += 1) {
+    const ch = text[i]
+    if (quote) {
+      if (escaped) escaped = false
+      else if (ch === '\\') escaped = true
+      else if (ch === quote) quote = ''
+      continue
+    }
+    if (ch === '"') {
+      quote = ch
+      continue
+    }
+    if (ch === '{') depth += 1
+    else if (ch === '}') {
+      depth -= 1
+      if (depth === 0) return i
+    }
+  }
+  return -1
+}
+// 测试模块不是出站实现:整块剔除,但保留其后的生产代码(防「测试块在前」漏检)。
+const productionCode = text => {
+  let out = text
+  const marker = /#\[cfg\(test\)\][\s\S]{0,120}?\bmod\s+[A-Za-z_]\w*\s*\{/
+  for (;;) {
+    const match = marker.exec(out)
+    if (!match) return out
+    const open = out.indexOf('{', match.index + match[0].length - 1)
+    const close = matchingBrace(out, open)
+    if (close < 0) return out.slice(0, match.index)
+    out = out.slice(0, match.index) + out.slice(close + 1)
+  }
+}
+const rsFiles = dir => {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) return rsFiles(full)
+    return entry.name.endsWith('.rs') ? [full] : []
+  })
+}
+const driversDir = path.join(root, 'drivers')
+for (const entry of existsSync(driversDir) ? readdirSync(driversDir, { withFileTypes: true }) : []) {
+  if (!entry.isDirectory()) continue
+  const files = rsFiles(path.join(driversDir, entry.name, 'src'))
+  const declared = files.some(file =>
+    /custom_egress\s*:\s*true/.test(stripComments(productionCode(readFileSync(file, 'utf8')))),
+  )
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8')
+    const code = productionCode(text)
+    for (const token of bannedAlways) {
+      if (code.includes(token)) failures.push(`driver source builds its own TLS/client: ${file} (${token})`)
+    }
+    if (!declared) {
+      for (const token of bannedCustom) {
+        if (code.includes(token)) {
+          failures.push(`driver source builds a custom transport without TransportProfile.custom_egress: ${file} (${token})`)
+        }
       }
+    } else if (
+      /static\s+[A-Za-z_]\w*\s*:\s*[^=;]*OnceCell/.test(code) &&
+      code.includes('TcpListener::bind') &&
+      !text.includes(GLOBAL_MARKER)
+    ) {
+      failures.push(`driver source mixes a global OnceCell with a listener: ${file} (declare intent with ${GLOBAL_MARKER})`)
     }
   }
 }
-scanSources(path.join(root, 'drivers'))
 
 if (failures.length) {
   console.error('FAIL Hermes Driver boundary:')
