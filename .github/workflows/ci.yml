@@ -2,7 +2,7 @@ name: Hermes Driver CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 
@@ -10,6 +10,38 @@ permissions:
   contents: read
 
 jobs:
+  # 提交身份门禁:新增提交的作者与提交者必须同时是业主本人(说明见 hermes-core 同名 job)。
+  identity:
+    name: Committer identity
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hermes-driver
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: hermes-driver
+          fetch-depth: 0
+      - name: Every new commit is authored and committed by the owner
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          zero=0000000000000000000000000000000000000000
+          if [ -n "$PR_BASE" ]; then range="$PR_BASE..HEAD"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "$zero" ]; then range="$BEFORE..HEAD"
+          else range="origin/main..HEAD"; fi
+          want='lioisme <lioisme@users.noreply.github.com>'
+          bad=$(git log "$range" --format='%an <%ae>|%cn <%ce>' \
+            | awk -F'|' -v w="$want" '$1 != w || $2 != w' | sort -u)
+          if [ -n "$bad" ]; then
+            echo "::error::commits not authored and committed by the owner in $range:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "identity OK: $(git rev-list --count "$range") commit(s)"
+
   drivers:
     runs-on: ubuntu-latest
     defaults:
