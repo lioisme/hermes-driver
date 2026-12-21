@@ -1,4 +1,4 @@
-//! LIVERMORIUM_V1 D2 (WO-115):AgentRouter 厂商驱动(标准开放协议 · NewAPI 技术栈)。
+//! LIVERMORIUM_V1 D2 (WO-115):AgentRouter 厂商驱动(标准开放协议 · OpenAI Responses 兼容)。
 //!
 //! **UA 恒为编程类指纹(业主令①)**:上游客户端闸 2026-11-07 线路二 wire 实测 ——
 //! 通用/浏览器/非编程类 UA 全腿 401 `unauthorized_client_error`,Cline 家族 UA
@@ -34,14 +34,14 @@ pub const MANIFEST: DriverManifest = DriverManifest {
     error_signals: None,
     name: "agentrouter",
     display_name: "AgentRouter",
-    description: "AgentRouter 编程接入网关（NewAPI 栈，OpenAI Responses，API Key）",
+    description: "AgentRouter 编程接入网关（OpenAI Responses 兼容，API Key）",
     tags: &[DriverTag::Open],
     website: Some("https://agentrouter.org"),
     account_kinds: &[AccountKind::Key],
     // 手贴 API Key(无 OAuth/无铸造腿);两轴正交律 = 授权方式 ApiKey × 材料 api_key。
     credential_acquisition: &[CredentialAcquisition::ApiKey],
     // D1 wire 实测:completions 被 new_api_error 拒(/v1/responses 唯一 OpenAI 腿)。
-    // UNBITRIUM_V1 D6(2026-11-13 实测):NewAPI 适配层 `/v1/messages` 亦 200
+    // UNBITRIUM_V1 D6(2026-11-13 实测):兼容适配层 `/v1/messages` 亦 200
     // (Anthropic 信封)⇒ 双协议腿;其余入口方言经网关转换。
     protocols: &[Protocol::OpenAiResponses, Protocol::AnthropicMessages],
     form_schema: &[],
