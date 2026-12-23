@@ -56,7 +56,7 @@ jobs:
         uses: ./hermes-driver/.github/actions/checkout-hermes-core
         with:
           token: ${{ github.token }}
-      - uses: dtolnay/rust-toolchain@1.96.0
+      - uses: dtolnay/rust-toolchain@1.120.0
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
