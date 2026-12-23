@@ -636,7 +636,6 @@ dependencies = [
  "reqwest",
  "serde_json",
  "sha2",
- "tracing",
  "url",
  "uuid",
 ]
@@ -724,7 +723,6 @@ dependencies = [
  "reqwest",
  "serde",
  "serde_json",
- "tracing",
 ]
 
 [[package]]
