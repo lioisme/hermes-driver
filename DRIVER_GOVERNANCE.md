@@ -12,8 +12,9 @@ Shared traits, protocol adapters and support helpers come from the paired
 and never depends on `hermes-router` or its application layer.
 
 The router repository owns `openai`, `anthropic`, `gemini`, `deepseek` and the
-generic `custom` endpoint. Everything else lives here. The split is enforced by
-both repositories' validation gates.
+generic `custom` endpoint. The remaining public vendor drivers live here
+(owner-private integrations live in a separate private repository). The split
+is enforced by both repositories' validation gates.
 
 ## 2. Boundary and authentication discipline
 
